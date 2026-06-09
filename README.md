@@ -15,6 +15,7 @@ Everything runs locally in the browser. Photos are not uploaded to a server.
 - JPG, PNG, and WebP export
 - JPG/WebP quality control
 - Optional JPEG EXIF preservation
+- Home-screen install support on mobile devices
 
 ## Run Locally
 
@@ -59,6 +60,12 @@ ASPECTICO_PORT=8088 docker compose up --build
 ```
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for Portainer and versioning notes.
+
+## Mobile Home Screen
+
+Aspectico includes PWA metadata, an app icon, and a service worker for offline caching. On iPhone, open the site in Safari and use **Share → Add to Home Screen**.
+
+For normal home-screen/offline behavior on mobile devices, serve the app over HTTPS. Localhost works for development, but a homelab deployment should sit behind a reverse proxy with a trusted certificate.
 
 ## Versioning
 

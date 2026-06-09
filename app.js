@@ -61,6 +61,7 @@ function init() {
   bindEvents();
   renderPreview();
   loadBuildMetadata();
+  registerServiceWorker();
 }
 
 function bindEvents() {
@@ -837,6 +838,18 @@ function renderBuildMetadata(metadata) {
   const version = metadata.version || "local";
   const commit = metadata.commit ? metadata.commit.slice(0, 12) : "dev";
   els.buildMeta.textContent = `Version ${version} · ${commit}`;
+}
+
+function registerServiceWorker() {
+  if (!("serviceWorker" in navigator)) {
+    return;
+  }
+
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("service-worker.js").catch(() => {
+      // Offline support is optional; the app still works without service workers.
+    });
+  });
 }
 
 function shouldPreserveExif() {

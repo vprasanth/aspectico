@@ -13,6 +13,21 @@ APP_COMMIT=<git commit hash>
 BUILD_DATE=<UTC build timestamp>
 ```
 
+## Mobile Home-Screen Deployment
+
+Aspectico includes:
+
+- `manifest.webmanifest`
+- `service-worker.js`
+- `icons/icon.svg`
+- iOS home-screen metadata in `index.html`
+
+On iPhone, install it from Safari with **Share → Add to Home Screen**.
+
+For reliable iOS home-screen and offline behavior, serve the app over HTTPS. In a homelab, use a reverse proxy such as Caddy, Traefik, or Nginx Proxy Manager in front of the container and provide a trusted certificate.
+
+If you deploy by IP address or plain HTTP, the app can still load in the browser, but home-screen/offline behavior may be limited.
+
 `ASPECTICO_PORT` controls the host port exposed by Docker Compose. For example:
 
 ```text
