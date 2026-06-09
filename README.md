@@ -52,6 +52,45 @@ Stop it with:
 docker compose down
 ```
 
+The exposed host port can be changed with:
+
+```bash
+ASPECTICO_PORT=8088 docker compose up --build
+```
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for Portainer and versioning notes.
+
+## Versioning
+
+Use semantic versions for releases and the git commit hash for traceability. A good release tag format is:
+
+```text
+v0.1.0
+```
+
+The UI reads `version.json` and displays the version and commit in the controls panel. For local development, generate it with:
+
+```bash
+./scripts/write-version.sh
+```
+
+For Docker Compose builds, pass metadata as environment variables:
+
+```bash
+APP_VERSION=0.1.0 \
+APP_COMMIT=$(git rev-parse --short=12 HEAD) \
+BUILD_DATE=$(date -u +"%Y-%m-%dT%H:%M:%SZ") \
+docker compose up --build
+```
+
+In Portainer, set these as stack environment variables if you want the GUI to show release metadata:
+
+```text
+APP_VERSION=0.1.0
+APP_COMMIT=<git commit hash>
+BUILD_DATE=<UTC build timestamp>
+```
+
 ## Run With Docker
 
 Build the image:

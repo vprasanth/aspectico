@@ -1,6 +1,11 @@
 services:
   aspectico:
-    build: .
+    build:
+      context: .
+      args:
+        APP_VERSION: ${APP_VERSION:-local}
+        APP_COMMIT: ${APP_COMMIT:-dev}
+        BUILD_DATE: ${BUILD_DATE:-local}
     ports:
-      - "5173:80"
+      - "${ASPECTICO_PORT:-5173}:80"
     restart: unless-stopped

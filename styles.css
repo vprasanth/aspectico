@@ -354,6 +354,13 @@ input[type="color"] {
   opacity: 0.45;
 }
 
+.build-meta {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+}
+
 @media (max-width: 900px) {
   .app-shell {
     padding: 12px;

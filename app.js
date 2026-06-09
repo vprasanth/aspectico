@@ -51,6 +51,7 @@ const els = {
   exifNote: document.querySelector("#exifNote"),
   preserveExifInput: document.querySelector("#preserveExifInput"),
   downloadButton: document.querySelector("#downloadButton"),
+  buildMeta: document.querySelector("#buildMeta"),
 };
 
 function init() {
@@ -59,6 +60,7 @@ function init() {
   syncControls();
   bindEvents();
   renderPreview();
+  loadBuildMetadata();
 }
 
 function bindEvents() {
@@ -815,6 +817,26 @@ function getExtension(mimeType) {
     return "webp";
   }
   return "jpg";
+}
+
+async function loadBuildMetadata() {
+  try {
+    const response = await fetch("version.json", { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error("No build metadata");
+    }
+
+    const metadata = await response.json();
+    renderBuildMetadata(metadata);
+  } catch {
+    renderBuildMetadata({ version: "local", commit: "dev" });
+  }
+}
+
+function renderBuildMetadata(metadata) {
+  const version = metadata.version || "local";
+  const commit = metadata.commit ? metadata.commit.slice(0, 12) : "dev";
+  els.buildMeta.textContent = `Version ${version} · ${commit}`;
 }
 
 function shouldPreserveExif() {
