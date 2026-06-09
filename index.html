@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aspectico</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Photo refit workspace">
+        <div class="preview-panel">
+          <header class="preview-topbar">
+            <div>
+              <h1>Aspectico</h1>
+              <p>Refit photos without cropping.</p>
+            </div>
+            <button id="replaceButton" class="secondary-button" type="button" hidden>Replace photo</button>
+          </header>
+          <div id="dropZone" class="drop-zone" tabindex="0">
+            <input id="fileInput" class="file-input" type="file" accept="image/*">
+            <div id="emptyState" class="empty-state">
+              <p>Drop a photo here or click to choose.</p>
+            </div>
+            <canvas id="previewCanvas" class="preview-canvas" hidden></canvas>
+          </div>
+          <div id="imageMeta" class="image-meta" aria-live="polite">No image selected</div>
+        </div>
+
+        <aside class="controls" aria-label="Export controls">
+          <div class="control-group">
+            <div class="control-heading">
+              <h2>Aspect Ratio</h2>
+            </div>
+            <div id="presetGrid" class="preset-grid" role="radiogroup" aria-label="Aspect ratio presets"></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-heading">
+              <h2>Canvas Size</h2>
+            </div>
+            <label class="checkbox-row">
+              <input id="sourceSizeInput" type="checkbox" checked>
+              Use source resolution
+            </label>
+            <div class="size-grid">
+              <label>
+                Width
+                <input id="widthInput" type="number" min="64" max="8192" step="1" inputmode="numeric">
+              </label>
+              <label>
+                Height
+                <input id="heightInput" type="number" min="64" max="8192" step="1" inputmode="numeric">
+              </label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-heading">
+              <h2>Background</h2>
+            </div>
+            <div class="color-row">
+              <input id="colorInput" type="color" value="#ffffff" aria-label="Background color">
+              <input id="hexInput" type="text" value="#ffffff" aria-label="Background hex value" maxlength="7" spellcheck="false">
+            </div>
+            <p id="paletteNote" class="field-note">Load a photo to see sampled colors.</p>
+            <div id="swatches" class="swatches" aria-label="Color swatches"></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-heading">
+              <h2>Export</h2>
+            </div>
+            <label>
+              Format
+              <select id="formatInput">
+                <option value="image/jpeg">JPG</option>
+                <option value="image/png">PNG</option>
+                <option value="image/webp">WebP</option>
+              </select>
+            </label>
+            <label id="qualityControl">
+              Quality
+              <input id="qualityInput" type="range" min="0.6" max="1" step="0.01" value="0.94">
+              <span id="qualityValue">94%</span>
+            </label>
+            <label id="exifControl" class="checkbox-row">
+              <input id="preserveExifInput" type="checkbox">
+              Preserve EXIF
+            </label>
+            <p id="exifNote" class="field-note">JPEG only. May include camera, date, and location metadata.</p>
+          </div>
+
+          <button id="downloadButton" class="download-button" type="button" disabled>Download image</button>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
